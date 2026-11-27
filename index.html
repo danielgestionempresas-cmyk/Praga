@@ -6,12 +6,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Praga">
+<meta name="apple-mobile-web-app-title" content="Praga y Viena">
 <meta name="theme-color" content="#a80d27">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 
-<title>Praga en Navidad · Guía en ruta</title>
+<title>Praga y Viena en Navidad · Guía en ruta</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Gelasio:ital,wght@0,600;1,600&family=Mountains+of+Christmas:wght@700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -27,8 +29,8 @@ h1 i{font-family:"Mountains of Christmas",Gelasio,serif;font-style:normal;font-w
 .clock{font-weight:800;font-size:20px;color:#ffe08a;text-shadow:0 1px 3px rgba(60,0,10,.4);text-align:right;line-height:1}
 .clock small{display:block;font-size:10px;color:#ffe3e3;font-weight:600;margin-top:3px}
 .tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
-.tab{flex:1;min-width:68px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:7px 4px;font:700 12px Montserrat;text-align:center;cursor:pointer}
-.tab b{display:block;font-size:15px}
+.tab{flex:1;min-width:56px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:7px 4px;font:700 12px Montserrat;text-align:center;cursor:pointer}
+.tab b{display:block;font-size:15px}.tab .fl{display:block;font-size:11px;line-height:1.1;margin-top:1px}.tab.vi{background:rgba(255,255,255,.08);border-style:dashed}.tab.vi.on,.tab.on{background:#fff;color:#a31f2b;border-style:solid}
 .tab.on{background:linear-gradient(180deg,#ffe48f,#f0b52f);color:#5a1010;border-color:#ffe48f;box-shadow:0 3px 10px rgba(80,10,10,.35)}
 .prog{height:6px;background:rgba(60,0,10,.3);border-radius:6px;margin-top:10px;overflow:hidden}
 .prog div{height:100%;background:linear-gradient(90deg,#e0b44e,#f6dc8f);width:0;transition:width .4s}
@@ -92,7 +94,7 @@ main,header{position:relative;z-index:1}
 .st.next:after{content:"⭐";position:absolute;right:10px;top:8px;font-size:14px}
 .duo{display:flex;align-items:flex-end;gap:6px;margin:0 0 12px}
 .duo .mascots{width:132px;height:132px;flex:0 0 auto;object-fit:cover;object-position:center 60%;border-radius:18px;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold),0 8px 20px rgba(80,30,10,.25);background:#18233d;cursor:zoom-in}
-.duo .mascots{animation:picin .5s ease}
+.duo .mascots.pop{animation:picin .5s ease}
 @keyframes picin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .duo{align-items:center!important}.duo .bub{margin-bottom:0!important}
 .lbox{position:fixed;inset:0;z-index:999;background:rgba(10,5,5,.85);display:flex;align-items:center;justify-content:center;padding:20px}.lbox img{max-width:100%;max-height:85vh;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -111,8 +113,8 @@ main,header{position:relative;z-index:1}
 <div class="snow" id="snow"></div>
 <header>
   <div class="hrow">
-    <h1>Praga en <i>Navidad</i><svg class="holly" viewBox="0 0 30 24"><path d="M14 13C10 6 4 7 1 4c1 4-1 6 1 9 3 1 6-1 8 1 0-2 2-1 4-1z" fill="#1e8a4c"/><path d="M15 13c4-7 10-6 13-9-1 4 1 6-1 9-3 1-6-1-8 1 0-2-2-1-4-1z" fill="#2aa35c"/><circle cx="12" cy="16" r="3.2" fill="#e01b2f"/><circle cx="17.5" cy="16.5" r="3.2" fill="#ff2a3d"/><circle cx="14.8" cy="12.5" r="3" fill="#c8102e"/><circle cx="11" cy="15" r=".9" fill="#fff" opacity=".7"/><circle cx="16.6" cy="15.4" r=".9" fill="#fff" opacity=".7"/></svg></h1>
-    <div class="clock"><span id="clk">--:--</span><small id="clkd">hora de Praga</small></div>
+    <h1><span id="hcity">Praga</span> en <i>Navidad</i><svg class="holly" viewBox="0 0 30 24"><path d="M14 13C10 6 4 7 1 4c1 4-1 6 1 9 3 1 6-1 8 1 0-2 2-1 4-1z" fill="#1e8a4c"/><path d="M15 13c4-7 10-6 13-9-1 4 1 6-1 9-3 1-6-1-8 1 0-2-2-1-4-1z" fill="#2aa35c"/><circle cx="12" cy="16" r="3.2" fill="#e01b2f"/><circle cx="17.5" cy="16.5" r="3.2" fill="#ff2a3d"/><circle cx="14.8" cy="12.5" r="3" fill="#c8102e"/><circle cx="11" cy="15" r=".9" fill="#fff" opacity=".7"/><circle cx="16.6" cy="15.4" r=".9" fill="#fff" opacity=".7"/></svg></h1>
+    <div class="clock"><span id="clk">--:--</span><small id="clkd">hora local</small></div>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="prog"><div id="bar"></div></div>
@@ -148,18 +150,31 @@ var VIA={
  "d2-1":[[50.0818,14.4185],[50.0828,14.4140]],     // Casa -> río por Národní
  "d3-7":[[50.0882,14.4022]],                       // Opyš -> U Glaubiců (Escalera Vieja)
  "d3-10":[[50.0866,14.4093],[50.0865,14.4114],[50.0882,14.4136],[50.0908,14.4157]], // Kampa -> puente -> orilla -> muelle
- "d3-12":[[50.0905,14.4155],[50.0880,14.4136]],    // muelle -> farolero por la orilla
- "d3-14":[[50.0890,14.4140],[50.0918,14.4160],[50.0938,14.4180]] // Klementinum -> orilla -> puente Čech -> Letná
+ "d3-12":[[50.0905,14.4155],[50.0880,14.4136]],    // muelle -> puente por la orilla
+ "d3-13":[[50.0890,14.4140],[50.0918,14.4160],[50.0938,14.4180]], // Klementinum -> orilla -> puente Čech -> Letná
+ "v1-3":[[48.2118,16.3768],[48.2085,16.3731]],             // Karmelitermarkt -> Schwedenbrücke -> Stephansplatz -> Graben
+ "v1-4":[[48.2085,16.3673],[48.2080,16.3668],[48.2075,16.3610]], // Graben -> Kohlmarkt -> Michaelerplatz -> Volksgarten -> Justizpalast
+ "v1-6":[[48.2087,16.3600],[48.2060,16.3605]],             // Rathaus -> Parlamento -> Maria-Theresien
+ "v1-7":[[48.2025,16.3660],[48.2020,16.3700]],             // por el Ring: Burgring -> Opernring -> Kärntner Ring
+ "v2-1":[[48.2120,16.3830],[48.2085,16.3895]],             // Karmelitermarkt -> canal -> Hundertwasser
+ "v3-9":[[48.2085,16.3600],[48.2050,16.3560]],             // Freyung -> Volksgarten -> MQ -> Spittelberg
+ "v3-10":[[48.2035,16.3580],[48.2025,16.3640]]             // Spittelberg -> MQ -> Ring -> Ópera
 };
-var RK="praga-rutas-v1";var RC={};try{RC=JSON.parse(localStorage.getItem(RK)||"{}")}catch(e){}
+var RK="praga-rutas-v2";var RC={};try{RC=JSON.parse(localStorage.getItem(RK)||"{}")}catch(e){}
 var routeBusy={},routeFail={};
 function legKey(d,i){return d+"-"+i}
 
 const DAYS=[
  {id:"d1",date:"2026-12-08",tab:"Mar 8",title:"Día 1 · Bienvenida navideña"},
  {id:"d2",date:"2026-12-09",tab:"Mié 9",title:"Día 2 · Ciudad Vieja y Vinohrady"},
- {id:"d3",date:"2026-12-10",tab:"Jue 10",title:"Día 3 · Castillo, río y farolero"},
- {id:"d4",date:"2026-12-11",tab:"Vie 11",title:"Día 4 · Rumbo a Viena"}];
+ {id:"d3",date:"2026-12-10",tab:"Jue 10",title:"Día 3 · Castillo, río y puente encendido"},
+ {id:"d4",date:"2026-12-11",tab:"Vie 11",title:"Día 4 · Rumbo a Viena"},
+ {id:"v1",date:"2026-12-11",tab:"Vie 11",city:"Viena",title:"Viena 1 · Llegada y El Beso gratis"},
+ {id:"v2",date:"2026-12-12",tab:"Sáb 12",city:"Viena",title:"Viena 2 · Schönbrunn y concierto"},
+ {id:"v3",date:"2026-12-13",tab:"Dom 13",city:"Viena",title:"Viena 3 · Misa, mercados y La Bohème"},
+ {id:"v4",date:"2026-12-14",tab:"Lun 14",city:"Viena",title:"Viena 4 · Demel y vuelta a casa"}];
+DAYS.forEach(function(d){if(!d.city)d.city="Praga"});
+function CITY(){var d=DAYS.find(function(x){return x.id===cur});return d?d.city:"Praga"}
 // t, title, notes, lat, lng, mode, tag, nomap
 const S={
 d1:[
@@ -178,12 +193,12 @@ d1:[
 d2:[
  ["7:05","Salida de casa","Café y bollería en una panadería (pekařství) de camino. 25 min andando al río.",50.0786,14.4256,"walking",null],
  ["7:30","Puente de Carlos al amanecer","Amanece hacia las 7:50. Antes, la foto desde la escalera junto a Karlovy Lázně.",50.0858,14.4128,"walking","free"],
- ["8:00","Klementinum (−50 %)","Visita de las 8:00 en inglés: 190 CZK en vez de 380 CZK. Entrada por Mariánské náměstí 5 o Karlova 1.",50.0864,14.4163,"walking","eu"],
- ["9:00","Torre del Ayuntamiento (−50 %)","150 CZK en vez de 300 CZK si entráis antes de las 10:00. El mercado visto desde arriba.",50.0870,14.4207,"walking","eu"],
- ["10:00","Reloj Astronómico","Espectáculo en punto, desde abajo.",50.0869,14.4206,"walking",null],
- ["10:15","Desayuno de verdad","En Dlouhá o Rámová, no en la plaza.",50.0890,14.4230,"walking",null],
- ["11:00","Torre infinita de libros","Biblioteca Municipal, gratis. Puerta de la derecha.",50.0873,14.4178,"walking","free"],
- ["11:30","Barrio judío por fuera","Pařížská, Sinagoga Española y estatua de Kafka.",50.0902,14.4202,"walking","free"],
+ ["8:00","Desayuno de verdad","En Dlouhá o Rámová, no en la plaza. Sin prisa: la torre abre a las 9:00.",50.0890,14.4230,"walking",null],
+ ["9:00","Torre del Ayuntamiento (−50 %)","150 CZK en vez de 300 CZK si entráis antes de las 10:00. El mercado visto desde arriba. Bajad a las 9:40.",50.0870,14.4207,"walking","eu"],
+ ["10:00","Klementinum","¡Entradas compradas! 2 × 380 CZK. Visita guiada de 45 min: Biblioteca Barroca, Sala del Meridiano y Torre Astronómica (172 escalones). Punto de encuentro en el patio central, junto a la Capilla de los Espejos: llegad a las 9:50. El e-ticket está en el email.",50.0866,14.4167,"walking","res"],
+ ["11:00","Reloj Astronómico","Espectáculo en punto, desde abajo. 5 min andando desde el Klementinum.",50.0869,14.4206,"walking",null],
+ ["11:15","Torre infinita de libros","Biblioteca Municipal, gratis. Puerta de la derecha. Está en Mariánské náměstí, al lado del Klementinum.",50.0873,14.4178,"walking","free"],
+ ["11:40","Barrio judío por fuera","Pařížská, Sinagoga Española y estatua de Kafka.",50.0902,14.4202,"walking","free"],
  ["12:45","Comida en Lokál Dlouhá","Cocina checa y cerveza de tanque. Alternativa: Naše Maso (Dlouhá 39).",50.0904,14.4253,"walking",null],
  ["14:30","Grébovka y La Grotta","Metro A hasta Náměstí Míru y 12 min andando. Viñedo, escaleras y gruta.",50.0690,14.4475,"transit","free"],
  ["15:45","Mercado de Jiřího z Poděbrad","El más local y barato. Cierra a las 18:00.",50.0779,14.4501,"transit","mk"],
@@ -203,20 +218,70 @@ d3:[
  ["12:45","Comida en U Glaubiců","Guláš en pan. Malostranské náměstí.",50.0879,14.4040,"walking",null],
  ["13:45","Malá Strana y Vinárna Čertovka","San Nicolás, Vojanovy sady y la calle más estrecha, con semáforo.",50.0866,14.4100,"walking","free"],
  ["14:05","Kampa y Muro de Lennon","Mercado bajo el puente y nutrias del río.",50.0856,14.4082,"walking","mk"],
- ["14:35","Hacia el muelle 3B","Cruzar el puente y seguir la orilla hasta el final de Pařížská. 20 min antes.",50.0918,14.4170,"walking",null],
- ["15:00","Crucero al atardecer","Prague Boats, muelle 3B junto al puente Čech. 1 hora, con calefacción.",50.0918,14.4170,"walking","res"],
- ["16:15","El farolero del puente","Empieza a las 16:05 en Křižovnické náměstí; lo pilláis a la vuelta.",50.0864,14.4147,"walking","free"],
- ["17:00","Concierto navideño · Klementinum","Capilla de los Espejos, «Christmas Classic Spectacular», 60 min, con calefacción. 800–1100 CZK por persona; compradlo online (cancelación gratis hasta 24 h antes). Sitio libre: llegad a las 16:40, está al lado del farolero.",50.0862,14.4160,"walking","res"],
- ["18:10","Mirador de Letná (Metrónomo)","Andando por la orilla hasta el puente Čech y escaleras arriba (20 min), o tranvía 17. Los puentes iluminados de noche.",50.0947,14.4185,"walking","free"],
- ["18:50","Mercado de Holešovice","Tranvía desde Letenské náměstí (10 min). Diseño local; los jueves, cine navideño.",50.0988,14.4470,"transit","mk"],
- ["20:15","Cena en Pork's Vodičkova","Codillo para compartir. Reservad a las 20:15.",50.0812,14.4219,"transit","res"],
- ["21:45","Vzorkovna, el bar del perro (opcional)","Tarjeta que se carga en efectivo. O U Sudu.",50.0818,14.4172,"walking","opt"]],
+ ["14:45","Hacia el muelle 3B","Cruzar el Puente de Carlos y seguir la orilla hasta el final de Pařížská (20 min). Hay que estar 20 min antes: check-in hasta las 15:20.",50.0918,14.4170,"walking",null],
+ ["15:30","Crucero al atardecer","¡Comprado! Prague Boats, muelle 3B bajo el puente Čech. 15:30–16:30, con calefacción. Puesta de sol hacia las 16:00 y luego la hora azul con el castillo encendiéndose. El e-ticket está en el email.",50.0918,14.4170,"walking",null],
+ ["16:45","Puente de Carlos con las farolas encendidas","15 min por la orilla desde el muelle. El farolero se ha aplazado a enero por las aglomeraciones, pero las 46 farolas de gas ya estarán encendidas: el puente en la hora azul, con el castillo iluminado.",50.0864,14.4147,"walking","free"],
+ ["17:40","Mirador de Letná (Metrónomo)","Vuelta por la orilla hasta el puente Čech y escaleras arriba (20 min), o tranvía 17. Los puentes iluminados de noche.",50.0947,14.4185,"walking","free"],
+ ["18:20","Mercado de Holešovice","Tranvía desde Letenské náměstí (10 min). Diseño local; los jueves, cine navideño.",50.0988,14.4470,"transit","mk"],
+ ["19:45","Cena en Pork's Vodičkova","Codillo para compartir (uno para los dos). Reservad a las 19:45; tranvía desde Holešovice unos 20 min.",50.0812,14.4219,"transit","res"],
+ ["21:15","Vzorkovna, el bar del perro (opcional)","Tarjeta que se carga en efectivo. O U Sudu.",50.0818,14.4172,"walking","opt"]],
 d4:[
- ["7:00","Desayuno cerca de casa","Sin prisas.",50.0786,14.4256,"walking",null],
- ["7:40","Plaza de Wenceslao vacía","Último paseo con el Museo Nacional al fondo.",50.0805,14.4280,"walking","free"],
- ["8:05","A Praha hlavní nádraží","10–12 min andando con las maletas. Agua en el súper de la estación.",50.0832,14.4353,"walking",null],
- ["8:36","Railjet a Viena","Llega a Wien Hbf a las 12:49. Mirad el andén en el panel.",50.0832,14.4353,"walking","res"]]
+ ["6:50","Desayuno rápido cerca de casa","Algo ligero y bollería para el tren (5 h de viaje). Agua y snacks también en el súper de la estación.",50.0786,14.4256,"walking",null],
+ ["7:15","Plaza de Wenceslao vacía","Último vistazo de camino a la estación, con el Museo Nacional al fondo.",50.0805,14.4280,"walking","free"],
+ ["7:25","A Praha hlavní nádraží","10 min andando con las maletas. Mirad el andén del R 321 en los paneles.",50.0832,14.4353,"walking",null],
+ ["7:46","Tren R 321 a Viena","¡Billetes comprados! 1388 CZK los dos. Coche 369, asientos 24 y 26 (compartimento). Directo, llega a Wien Franz-Josefs-Bahnhof a las 12:54. Seguid en la pestaña de Viena (Vie 11 🇦🇹).",50.0832,14.4353,"walking",null]],
+v1:[
+ ["12:54","Llegada a Viena · Franz-Josefs-Bahnhof","Activad el billete de 7 días en WienMobil (25,20 € cada uno, con DNI). Tranvía 5 hacia Praterstern hasta la parada Am Tabor (unos 20 min). La entrada al apartamento es a las 15:00: pedid dejar las maletas antes. Si no se puede, seguid en el 5 hasta Praterstern y dejadlas en las taquillas de la estación (2–4,50 €).",48.2257,16.3606,"transit",null,0,"Wien Franz-Josefs-Bahnhof"],
+ ["13:20","Apartamento · dejar maletas","Alliiertenstraße 5, junto a Am Tabor.",48.2258,16.3862,"transit",null,0,"Alliiertenstraße 5, 1020 Wien"],
+ ["13:45","Comida en el Karmelitermarkt","El mercado del barrio, a 12 min andando. Los viernes hay mercado de granjeros. Unos 12–15 € por persona.",48.2165,16.3780,"walking",null,0,"Karmelitermarkt, Wien"],
+ ["14:30","Paseo por el centro","35 min hasta el Parlamento: canal del Danubio, Stephansplatz, Graben, Kohlmarkt, Michaelerplatz y Volksgarten.",48.2086,16.3695,"walking","free"],
+ ["15:05","Café en la azotea del Justizpalast","El rincón secreto de Viena: cafetería en el tejado del Palacio de Justicia con vistas al Parlamento y las cúpulas. Control de seguridad (llevad DNI), 5.ª planta. Cierra a las 16:00 y solo abre de lunes a viernes.",48.2063,16.3567,"walking",null,0,"Justizcafé, Schmerlingplatz 10, Wien"],
+ ["15:50","Mercado del Rathausplatz","Justo cuando se encienden los árboles y el Ayuntamiento. El grande y más famoso, con pista de hielo.",48.2104,16.3577,"walking","mk"],
+ ["16:40","La Ringstraße a pie + Maria-Theresien-Platz","40 min por el bulevar iluminado: Parlamento, Volksgarten, Hofburg y parada en el mercado entre los dos grandes museos. Si vais justos, el tranvía D hace el mismo recorrido.",48.2042,16.3615,"walking","mk"],
+ ["17:20","Mercado de Schwarzenbergplatz","El nuevo de este año, de camino al Belvedere.",48.2003,16.3747,"walking","mk"],
+ ["17:35","Mercado del Belvedere","10 min cuesta arriba, delante del palacio y del estanque.",48.1923,16.3805,"walking","mk"],
+ ["18:00","Belvedere gratis · El Beso de Klimt","Free Friday Night, 18:00–21:00, con las entradas gratis que se sacan el 4 de diciembre. Visitas guiadas gratis de 30 min en inglés.",48.1915,16.3809,"walking","res",0,"Oberes Belvedere, Wien"],
+ ["19:30","Cena en el mercado del Belvedere","En los puestos de delante del palacio iluminado: Lángos, Kartoffelpuffer, chocolate caliente. Unos 12–15 € por persona.",48.1923,16.3805,"walking",null],
+ ["20:10","Karlskirche y Art Advent","20 min a pie bajando por Prinz-Eugen-Straße. La cúpula verde iluminada y su mercado de artesanía.",48.1982,16.3717,"walking","mk"],
+ ["20:45","Vuelta a casa","U2 desde Karlsplatz hasta Taborstraße, directa. Si las maletas están en Praterstern, seguid una parada más y recogedlas.",48.2258,16.3862,"transit",null,0,"Alliiertenstraße 5, 1020 Wien"]],
+v2:[
+ ["8:30","Desayuno en el Karmelitermarkt","Los sábados hay mercado de granjeros: pan, quesos y café en los puestos. Unos 10 € por persona. Comprad aquí lo del desayuno del domingo (el domingo cierran los supermercados).",48.2165,16.3780,"walking",null,0,"Karmelitermarkt, Wien"],
+ ["9:45","Hundertwasserhaus","30 min a pie cruzando el canal. Casas de colores y suelos ondulados, gratis por fuera. Enfrente, el Hundertwasser Village con aseos.",48.2072,16.3943,"walking","free",0,"Hundertwasserhaus, Wien"],
+ ["10:45","Strauss dorado en el Stadtpark","15 min andando. La foto clásica de Viena.",48.2042,16.3770,"walking","free",0,"Johann-Strauss-Denkmal, Stadtpark, Wien"],
+ ["11:45","Comida en Schnitzelwirt","U4 Stadtpark → Landstraße y U3 hasta Neubaugasse (15 min). Schnitzel enorme por 14–20 €. Solo efectivo, mesas compartidas.",48.2035,16.3485,"transit",null,0,"Schnitzelwirt, Neubaugasse 52, Wien"],
+ ["13:35","Tour de Schönbrunn en español","¡Reservado! 2 h 30 min, palacio y jardines. U3 a Westbahnhof, U6 a Längenfeldgasse y U4 a Schönbrunn (20 min): estad en el punto de encuentro a las 13:15 (mirad el bono). Si el guía no sube a la Gloriette, preguntadle.",48.1849,16.3122,"transit","res",0,"Schloss Schönbrunn, Wien"],
+ ["16:05","Mercado de Schönbrunn","Recién anochecido, con el palacio iluminado detrás. Chocolate caliente y algo para picar.",48.1858,16.3125,"walking","mk"],
+ ["17:30","Cena en el Naschmarkt","U4 hasta Kettenbrückengasse (10 min). Puestos de todo el mundo, 15–20 € por persona. Goulash en Zur Eisernen Zeit desde 13,50 €.",48.1968,16.3605,"transit",null,0,"Naschmarkt, Wien"],
+ ["19:15","Karlskirche y Art Advent","5 min andando. La cúpula verde iluminada.",48.1982,16.3717,"walking","mk"],
+ ["20:00","Concierto en el Musikverein","¡Reservado! Sala Brahms: la pequeña, verde y dorada. Llegad a las 19:35 por el guardarropa. Dura 1 h 45 min. Bösendorferstraße 12.",48.2006,16.3725,"walking","res",0,"Musikverein Wien"],
+ ["22:05","Mercado del Uni-Campus (opcional)","U2 de Karlsplatz a Schottentor y 10 min andando. Los sábados abre hasta las 23:00: carrusel antiguo y ambiente de estudiantes.",48.2160,16.3530,"transit","mk",0,"Altes AKH Weihnachtsdorf, Wien"],
+ ["23:00","Vuelta a casa","U2 desde Schottentor hasta Taborstraße, directa.",48.2258,16.3862,"transit",null,0,"Alliiertenstraße 5, 1020 Wien"]],
+v3:[
+ ["9:00","Desayuno en casa","Con lo comprado el sábado.",48.2258,16.3862,"walking",null,1],
+ ["10:00","Comprad La Bohème de pie","A las 10:00 en punto, desde el móvil: 2 Stehplätze de Parterre (unos 18 € cada uno) en la web de la Staatsoper. Si se agotan, quedan en la taquilla de Operngasse desde las 16:40.",48.2030,16.3690,"walking","res",1],
+ ["10:15","La Hofburg por fuera","35 min andando desde casa. Michaelerplatz, los patios del palacio imperial y la Heldenplatz, sin gente.",48.2080,16.3670,"walking","free",0,"Michaelerplatz, Wien"],
+ ["11:00","Misa con orquesta en la Augustinerkirche","Gratis (colecta). Misa entera cantada con coro y orquesta en la iglesia donde se casó Sisi. Silencio y respeto; dura algo más de una hora.",48.2055,16.3685,"walking","free",0,"Augustinerkirche, Wien"],
+ ["12:15","Prunksaal, la biblioteca barroca","Puerta con puerta con la iglesia. Unos 11 € por persona, 30–40 min.",48.2061,16.3672,"walking",null,0,"Prunksaal Österreichische Nationalbibliothek, Josefsplatz 1, Wien"],
+ ["13:00","San Esteban y su torre","Entrar es gratis. Torre sur, 343 escalones, unos 8 € (llevad efectivo): las vistas del tejado de azulejos. Al pie, el mercado de Stephansplatz.",48.2085,16.3731,"walking",null,0,"Stephansdom, Wien"],
+ ["14:15","Comida en los puestos y Sachertorte en Aida","Puestos de Stephansplatz: Lángos, Kartoffelpuffer, salchichas (8–12 € por persona). De postre, Sachertorte y café en Aida (unos 5 €).",48.2087,16.3720,"walking",null],
+ ["15:45","Graben y Am Hof","Las lámparas gigantes del Graben empiezan a encenderse. Am Hof, plaza preciosa con mercado.",48.2105,16.3678,"walking","mk"],
+ ["16:05","Mercado de la Freyung","Ya de noche. El más tradicional, a 2 min.",48.2112,16.3655,"walking","mk"],
+ ["16:40","Spittelberg","15 min a pie por el Volksgarten. El favorito de los vieneses, entre callejuelas.",48.2030,16.3530,"walking","mk",0,"Spittelberg Weihnachtsmarkt, Wien"],
+ ["18:00","La Bohème de pie en la Ópera","Llegad a las 17:20 (20 min a pie). Abrigo al guardarropa (gratis), bufanda atada a la barandilla para guardar el sitio, subtítulos en la tableta. Hasta las 20:45.",48.2030,16.3690,"walking","res",0,"Wiener Staatsoper"],
+ ["20:50","Cena en Bitzinger","Junto a la Ópera: Käsekrainer (salchicha rellena de queso) por 5–6 €.",48.2045,16.3688,"walking",null,0,"Bitzinger Würstelstand Albertina, Wien"],
+ ["21:15","Ruta de las luces","Kärntner Straße, la catedral iluminada, el Graben y la «lluvia dorada» del Kohlmarkt. 30 min sin prisa.",48.2086,16.3695,"walking","free"],
+ ["21:45","Vuelta a casa","U1 desde Stephansplatz hasta Praterstern y 12 min andando, o 35 min a pie.",48.2258,16.3862,"transit",null,0,"Alliiertenstraße 5, 1020 Wien"]],
+v4:[
+ ["8:45","Desayuno y maletas","La salida del apartamento es a las 10:00.",48.2258,16.3862,"walking",null],
+ ["9:40","Maletas a las taquillas de Hauptbahnhof","A pie o en tranvía hasta Praterstern y U1 directa a Hauptbahnhof (10 min). Taquillas ÖBB 24 h: 2–4,50 €. Si están llenas, consignas de Stasher al lado.",48.1855,16.3760,"transit",null,0,"Wien Hauptbahnhof"],
+ ["10:30","Demel, sentados dentro","U1 a Stephansplatz (6 min). El interior de confitería imperial: espejos, madera y la vitrina de tartas. Kaiserschmarrn o Sachertorte con café, 30–40 € los dos.",48.2085,16.3673,"transit",null,0,"Demel, Kohlmarkt 14, Wien"],
+ ["11:15","Compras de última hora","Julius Meinl am Graben (tienda gourmet), la tienda de Manner en Stephansplatz (obleas rosas) y bombones Mozartkugeln.",48.2086,16.3685,"walking",null,0,"Julius Meinl am Graben, Wien"],
+ ["12:15","Comida en Trześniewski","Dorotheergasse 1: bocaditos de pan negro con cremas, unos 2 € cada uno. Rápido y barato.",48.2083,16.3695,"walking",null,0,"Trzesniewski, Dorotheergasse 1, Wien"],
+ ["13:00","Recoger maletas en Hauptbahnhof","U1 desde Stephansplatz (6 min).",48.1855,16.3760,"transit",null,0,"Wien Hauptbahnhof"],
+ ["13:30","Tren al aeropuerto","Railjet o REX7, 15–20 min, varios por hora. Con el billete de 7 días solo falta el suplemento de zona exterior (unos 2,30 €).",48.1855,16.3760,"transit",null,1],
+ ["14:00","Aeropuerto · vuelo 16:20","Unas 2 h 20 min antes del vuelo. Gastad aquí lo que quede en Mozartkugeln.",48.1198,16.5629,"transit",null,0,"Flughafen Wien"]],
 };
+const RIVER_V=[[48.2440,16.3700],[48.2350,16.3690],[48.2270,16.3660],[48.2200,16.3700],[48.2150,16.3745],[48.2120,16.3790],[48.2095,16.3840],[48.2065,16.3890],[48.2030,16.3945],[48.1985,16.4030],[48.1935,16.4140]];
 const RIVER=[[50.062,14.4165],[50.068,14.4145],[50.0735,14.4125],[50.0785,14.4118],[50.0825,14.4128],[50.0865,14.4120],[50.0895,14.4138],[50.0925,14.4172],[50.0935,14.4232],[50.0928,14.4300],[50.0942,14.4370],[50.0985,14.4420],[50.1035,14.4400],[50.1065,14.4330]];
 const TAGS={mk:["Mercado","t-mk"],eu:["−50 %","t-eu"],res:["Reserva","t-res"],free:["Gratis","t-free"],opt:["Opcional","t-opt"]};
 const LS="praga-xmas-done-v1";
@@ -236,8 +301,8 @@ function nowFor(day){
   if($("simon").checked) return {min:+$("simt").value,today:true,sim:true};
   return {min:real.min,today:real.date===day.date,sim:false,real};
 }
-function gmaps(s){return `https://www.google.com/maps/dir/?api=1&destination=${s[3]},${s[4]}&travelmode=${s[5]}`}
-function gpin(s){return `https://www.google.com/maps/search/?api=1&query=${s[3]},${s[4]}`}
+function gmaps(s){return `https://www.google.com/maps/dir/?api=1&destination=${s[8]?encodeURIComponent(s[8]):s[3]+","+s[4]}&travelmode=${s[5]}`}
+function gpin(s){return `https://www.google.com/maps/search/?api=1&query=${s[8]?encodeURIComponent(s[8]):s[3]+","+s[4]}`}
 function esc(t){return t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 
 const LLAMITAS=`<svg class="ll" viewBox="0 0 70 82" aria-label="Llamitas"><defs>
@@ -280,8 +345,9 @@ const FROSTY=`<svg class="fr" viewBox="0 0 70 82" aria-label="Frosty"><defs>
 <path d="M53 80l-.6 2M55.5 79l-.2 2.2M58 77.6l.4 2" stroke="#a80f24" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 var LOVE=["Llamitas te quiere mucho ❤️🔥","Frosty hoy está muy guapa ❄️✨","Llamitas está feliz de estar en Praga con Frosty 🥰","Frosty, abrígate que hace frío 🧣","Hoy el svařák lo paga Llamitas 🍷","Beso de Llamitas en el próximo puente 😘","Frosty brilla más que las luces de Navidad ✨","Llamitas no se derrite por el fuego, se derrite por Frosty 🔥❄️","Cogidos de la mano, que hay mucha gente 🤝","Frosty es el mejor regalo de esta Navidad 🎁","Una foto juntos aquí, ¿no? 📸","Llamitas + Frosty = el mejor equipo de Praga 💫"];
 var loveI=Math.floor(Math.random()*LOVE.length);
-function loveLine(){return `<div id="love" style="margin-top:6px;font-size:12.5px;color:#a31f2b;font-weight:700">${LOVE[loveI%LOVE.length]}</div>`}
-setInterval(function(){loveI++;var el=document.getElementById("love");if(el){el.style.opacity=0;setTimeout(function(){el.textContent=LOVE[loveI%LOVE.length];el.style.opacity=1},300)}},15000);
+function loveTxt(){return LOVE[loveI%LOVE.length].replace(/Praga/g,CITY())}
+function loveLine(){return `<div id="love" style="margin-top:6px;font-size:12.5px;color:#a31f2b;font-weight:700">${loveTxt()}</div>`}
+setInterval(function(){loveI++;var el=document.getElementById("love");if(el){el.style.opacity=0;setTimeout(function(){el.textContent=loveTxt();el.style.opacity=1},300)}},15000);
 function duoSay(day,st,nx,t){
   const L=m=>`<b>Llamitas:</b> ${m}`;
   if(nx<0) return L("¡Día completado! Frosty, eres la mejor compañera de viaje del mundo 🎄❤️")+loveLine();
@@ -291,15 +357,27 @@ function duoSay(day,st,nx,t){
     if(diff>10) m=`Frosty, ¡corre, que vamos ${diff} min tarde y se enfría el svařák! 🔥`;
     else if(diff<-20) m="Vamos con margen: paseíto tranquilo de la mano con Frosty ❄️";}
   if(!m){
-    if(/Concierto/i.test(ti)) m="Llega el concierto navideño: Frosty, ponte guapa (más todavía) 🎻";
+    if(/Llegada a Viena/i.test(ti)) m="¡Frosty, ya estamos en Viena! 🇦🇹❄️";
+    else if(/Bohème/i.test(ti)&&!/Comprad/i.test(ti)) m="Ópera de pie en Viena: Frosty, tú eres mi Mimì 🎭❤️";
+    else if(/Comprad/i.test(ti)) m="¡Las 10:00! Llamitas, rápido a por las entradas de la ópera 📱🎭";
+    else if(/Misa/i.test(ti)) m="Misa con orquesta: Llamitas promete no echar chispas ⛪🎶";
+    else if(/Beso/i.test(ti)) m="Delante de El Beso de Klimt… Llamitas se lo copia a Frosty 😘";
+    else if(/Tour de Schönbrunn/i.test(ti)) m="Hoy Frosty es la emperatriz Sisi 👑";
+    else if(/Demel|Aida|azotea/i.test(ti)) m="Café y tarta con Frosty: Viena se toma con calma ☕🍰";
+    else if(/torre/i.test(ti)&&CITY()==="Viena") m="343 escalones… ¡Llamitas lleva a Frosty en brazos si hace falta! 🏰";
+    else if(/Biblioteca|Prunksaal/i.test(ti)&&CITY()==="Viena") m="La biblioteca más bonita del mundo, para la chica más lista del mundo 📚";
+    else if(/Strauss/i.test(ti)) m="Llamitas toca el violín para Frosty 🎻";
+    else if(/Aeropuerto/i.test(ti)) m="Se acaba el viaje… pero lo mejor ha sido Frosty ✈️❤️";
+    else if(/luces|Ringstraße/i.test(ti)) m="Paseo de la mano bajo las luces de Viena ✨";
+    else if(/Concierto/i.test(ti)) m="Llega el concierto navideño: Frosty, ponte guapa (más todavía) 🎻";
     else if(s[6]==="mk") m="Llega el momento favorito de Frosty: ¡el mercado navideño! 🎄";
     else if(/Desayuno/i.test(ti)) m="¿Frosty tiene hambre? ¡Primero desayunamos! ☕🥐";
     else if(/Comida|Cena/i.test(ti)) m="¿Frosty tiene hambre? ¡Vamos a comer! 🍽️";
     else if(/Copa|bar|Vzorkovna/i.test(ti)) m="Una copita con Frosty para cerrar el día 🥂";
-    else if(/Mirador|Letná|Riegrovy|Opyš/i.test(ti)) m="Mirador a la vista: foto de Frosty con Praga detrás, obligatoria 📸";
+    else if(/Mirador|Letná|Riegrovy|Opyš/i.test(ti)) m="Mirador a la vista: foto de Frosty con "+CITY()+" detrás, obligatoria 📸";
     else if(/Puente/i.test(ti)) m="Puente de Carlos: el sitio perfecto para un beso a Frosty 😘";
     else if(/Crucero/i.test(ti)) m="Crucero al atardecer con Frosty: lo más romántico del viaje 🚢🌅";
-    else if(/farolero/i.test(ti)) m="Mira, Frosty: el farolero encendiendo el puente ✨";
+    else if(/farolas/i.test(ti)) m="Mira, Frosty: el puente encendiéndose solo para nosotros ✨";
     else if(/Castillo/i.test(ti)) m="Hoy Frosty es la princesa del castillo 👑";
     else if(/Aterrizaje/i.test(ti)) m="¡Frosty, ya estamos en Praga! 🛬❄️";
     else if(/Railjet|Viena/i.test(ti)) m="Adiós, Praga. ¡Frosty, rumbo a Viena! 🚆";
@@ -323,9 +401,9 @@ const SCENE_IMAGES={
  "d1-9":"08_puente_carlos_noche.png",
  "d1-10":"09_cena_romantica.png",
  "d2-1":"10_amanecer_puente_carlos.png",
- "d2-2":"11_biblioteca_klementinum.png",
+ "d2-4":"11_biblioteca_klementinum.png",
  "d2-3":"12_torre_ayuntamiento.png",
- "d2-5":"13_desayuno_checo.png",
+ "d2-2":"13_desayuno_checo.png",
  "d2-7":"14_barrio_judio.png",
  "d2-9":"15_grebovka_y_la_grotta.png",
  "d3-2":"16_mirador_strahov.png",
@@ -335,13 +413,20 @@ const SCENE_IMAGES={
  "d4-3":"20_despedida_y_tren_a_viena.png",
  "d1-6":"Gemini_Generated_Image_2ir2fu2ir2fu2ir2.jpg",
  "d1-8":"Gemini_Generated_Image_5z153h5z153h5z15.jpg",
- "d2-4":"Gemini_Generated_Image_5z153h5z153h5z15%20(1).jpg",
+ "d2-5":"Gemini_Generated_Image_5z153h5z153h5z15%20(1).jpg",
  "d2-6":"Gemini_Generated_Image_5z153h5z153h5z15%20(2).jpg",
  "d2-10":"Gemini_Generated_Image_5z153h5z153h5z15%20(3).jpg",
  "d2-12":"Gemini_Generated_Image_irw45pirw45pirw4%20(1).jpg",
  "d2-13":"Gemini_Generated_Image_irw45pirw45pirw4%20(2).jpg",
  "d2-11":"Gemini_Generated_Image_irw45pirw45pirw4.jpg",
- "d3-1":"Gemini_Generated_Image_irw45pirw45pirw4%20(3).jpg"
+ "d3-1":"Gemini_Generated_Image_irw45pirw45pirw4%20(3).jpg",
+ "v1-0":"v01_llegada_tren_viena.webp","v1-4":"v02_azotea_palacio_justicia.webp","v1-5":"v03_mercado_ayuntamiento.webp",
+ "v1-6":"v04_ringstrasse_noche.webp","v1-8":"v05_belvedere_estanque.webp","v1-9":"v06_el_beso_klimt.webp","v1-11":"v07_karlskirche.webp",
+ "v2-1":"v08_hundertwasserhaus.webp","v2-2":"v09_strauss_dorado.webp","v2-4":"v11_schonbrunn_gloriette.webp","v2-5":"v10_schonbrunn_mercado.webp",
+ "v2-8":"v12_sala_brahms_concierto.webp","v2-9":"v13_mercado_campus_carrusel.webp",
+ "v3-3":"v14_misa_augustinerkirche.webp","v3-4":"v15_biblioteca_barroca.webp","v3-5":"v16_torre_san_esteban.webp",
+ "v3-9":"v17_spittelberg.webp","v3-10":"v18_opera_boheme.webp","v3-12":"v19_graben_kohlmarkt_luces.webp",
+ "v4-7":"v20_despedida_viena.webp"
 };
 // Paradas sin escena propia: usan la más parecida (solo en el hueco de arriba, no en la lista)
 const SCENE_FALLBACK={
@@ -350,9 +435,16 @@ const SCENE_FALLBACK={
  "d3-0":"13_desayuno_checo.png","d3-3":"11_biblioteca_klementinum.png",
  "d3-5":"17_castillo_de_praga.png","d3-6":"16_mirador_strahov.png","d3-7":"03_primera_comida_checa.png",
  "d3-8":"18_muro_de_lennon.png","d3-10":"19_crucero_por_el_moldava.png","d3-12":"08_puente_carlos_noche.png",
- "d3-13":"11_biblioteca_klementinum.png","d3-14":"08_puente_carlos_noche.png","d3-15":"Gemini_Generated_Image_irw45pirw45pirw4%20(2).jpg",
- "d3-16":"09_cena_romantica.png","d3-17":"09_cena_romantica.png","d4-0":"13_desayuno_checo.png",
- "d4-1":"06_mercado_wenceslao.png","d4-2":"20_despedida_y_tren_a_viena.png"
+ "d3-13":"08_puente_carlos_noche.png","d3-14":"Gemini_Generated_Image_irw45pirw45pirw4%20(2).jpg","d3-15":"09_cena_romantica.png",
+ "d3-16":"09_cena_romantica.png","d4-0":"13_desayuno_checo.png",
+ "d4-1":"06_mercado_wenceslao.png","d4-2":"20_despedida_y_tren_a_viena.png",
+ "v1-1":"v01_llegada_tren_viena.webp","v1-2":"03_primera_comida_checa.png","v1-3":"v19_graben_kohlmarkt_luces.webp","v1-7":"v04_ringstrasse_noche.webp",
+ "v1-10":"v05_belvedere_estanque.webp","v1-12":"v04_ringstrasse_noche.webp",
+ "v2-0":"13_desayuno_checo.png","v2-3":"03_primera_comida_checa.png","v2-6":"09_cena_romantica.png","v2-7":"v07_karlskirche.webp","v2-10":"v13_mercado_campus_carrusel.webp",
+ "v3-0":"13_desayuno_checo.png","v3-1":"v18_opera_boheme.webp","v3-2":"v15_biblioteca_barroca.webp","v3-6":"v02_azotea_palacio_justicia.webp",
+ "v3-7":"v19_graben_kohlmarkt_luces.webp","v3-8":"v17_spittelberg.webp","v3-11":"03_primera_comida_checa.png","v3-13":"v19_graben_kohlmarkt_luces.webp",
+ "v4-0":"13_desayuno_checo.png","v4-1":"v01_llegada_tren_viena.webp","v4-2":"v02_azotea_palacio_justicia.webp","v4-3":"v19_graben_kohlmarkt_luces.webp",
+ "v4-4":"03_primera_comida_checa.png","v4-5":"v20_despedida_viena.webp","v4-6":"v20_despedida_viena.webp"
 };
 function duoPic(day,i){if(i<0)return "09_cena_romantica.png";const k=day+"-"+i;return SCENE_IMAGES[k]||SCENE_FALLBACK[k]||"penguins.webp"}
 function openPic(src){var o=document.createElement("div");o.className="lbox";o.innerHTML='<img src="'+src+'">';o.onclick=function(){o.remove()};document.body.appendChild(o)}
@@ -361,10 +453,14 @@ function sceneImage(day,index,cls){
  return src?'<img class="'+cls+'" src="'+src+'" alt="Llamitas y Frosty: '+esc(S[day][index][1])+'" loading="lazy">':"";
 }
 
+var _last={};
+function setHTML(id,h){if(_last[id]===h&&$(id).innerHTML)return;_last[id]=h;$(id).innerHTML=h}
 function render(){
   const day=DAYS.find(d=>d.id===cur), st=S[cur];
-  $("tabs").innerHTML=DAYS.map(d=>`<button class="tab ${d.id===cur?"on":""}" data-d="${d.id}"><b>${d.tab.split(" ")[1]}</b>${d.tab.split(" ")[0]}</button>`).join("");
+  $("tabs").innerHTML=DAYS.map(d=>`<button class="tab ${d.city==="Viena"?"vi":""} ${d.id===cur?"on":""}" data-d="${d.id}"><b>${d.tab.split(" ")[1]}</b>${d.tab.split(" ")[0]}<span class="fl">${d.city==="Viena"?"🇦🇹 Viena":"🇨🇿 Praga"}</span></button>`).join("");
+  if($("hcity").textContent!==day.city)$("hcity").textContent=day.city;
   const n=st.filter((s,i)=>done[key(cur,i)]).length;
+  try{var ot=document.querySelector(".tab.on");if(ot&&render._tab!==cur){render._tab=cur;ot.scrollIntoView({inline:"center",block:"nearest"})}}catch(e){}
   $("bar").style.width=(100*n/st.length)+"%";
   $("plab").textContent=`${day.title} · ${n}/${st.length} hechos`;
   const nx=st.findIndex((s,i)=>!done[key(cur,i)]);
@@ -392,17 +488,24 @@ function render(){
       <div class="btns"><a class="btn go" href="${gmaps(s)}" target="_blank" rel="noopener">🧭 Cómo llegar</a>
       <button class="btn done" data-tick="${nx}">✓ Hecho</button><button class="btn skip" data-tick="${nx}" title="Saltar">⏭</button></div>`;
   }
-  $("now").innerHTML=html;
-  try{$("duo").innerHTML=`<img class="mascots" src="${duoPic(cur,nx)}" alt="Llamitas y Frosty" onclick="openPic(this.src)" onerror="this.onerror=null;this.src='penguins.webp'"><div class="bub">${duoSay(day,st,nx,t)}</div>`}catch(e){}
+  setHTML("now",html);
+  try{
+    let im=$("duoimg"),bb=$("duobub");
+    if(!im){$("duo").innerHTML=`<img class="mascots" id="duoimg" alt="Llamitas y Frosty" onclick="openPic(this.src)" onerror="this.onerror=null;this.src='penguins.webp'"><div class="bub" id="duobub"></div>`;im=$("duoimg");bb=$("duobub")}
+    const ps=duoPic(cur,nx);
+    if(im.getAttribute("src")!==ps){im.classList.remove("pop");void im.offsetWidth;im.setAttribute("src",ps);im.classList.add("pop")}
+    const msg=duoSay(day,st,nx,t).replace(/<div id="love"[\s\S]*$/,"");
+    if(bb.dataset.m!==msg){bb.dataset.m=msg;bb.innerHTML=msg+loveLine()}
+  }catch(e){}
   // MAP
   $("maptitle").textContent="Mapa · "+day.tab;
   try{drawMap(st,nx)}catch(e){$("map").innerHTML=mapSVG(st,nx)}
   // LIST
-  $("list").innerHTML=st.map((s,i)=>{const d=done[key(cur,i)];const tg=s[6]?`<span class="tag ${TAGS[s[6]][1]}">${TAGS[s[6]][0]}</span>`:"";
+  setHTML("list",st.map((s,i)=>{const d=done[key(cur,i)];const tg=s[6]?`<span class="tag ${TAGS[s[6]][1]}">${TAGS[s[6]][0]}</span>`:"";
     return `<div class="st ${d?"done":""} ${i===nx?"next":""}" id="s${i}"><div><div class="tm">${s[0]}</div><span class="num">${i+1}</span></div>
     <div><div class="tt">${esc(s[1])}${tg}</div>${sceneImage(cur,i,"scene-thumb")}<div class="nt">${eur(esc(s[2]))}</div>
     <div class="row"><button class="chk" data-tick="${i}">${d?"✓ Visto "+d:"○ Marcar visto"}</button>
-    <a class="lnk" href="${gmaps(s)}" target="_blank" rel="noopener">🧭 Cómo llegar</a><a class="lnk" style="background:#eef1f6;color:#33405a" href="${gpin(s)}" target="_blank" rel="noopener">📍</a></div></div></div>`}).join("");
+    <a class="lnk" href="${gmaps(s)}" target="_blank" rel="noopener">🧭 Cómo llegar</a><a class="lnk" style="background:#eef1f6;color:#33405a" href="${gpin(s)}" target="_blank" rel="noopener">📍</a></div></div></div>`}).join(""));
 }
 function mapSVG(st,nx){
   const pts=st.map((s,i)=>({s,i})).filter(o=>!o.s[7]);
@@ -410,11 +513,11 @@ function mapSVG(st,nx){
   let minLa=Math.min(...la),maxLa=Math.max(...la),minLn=Math.min(...ln),maxLn=Math.max(...ln);
   const padLa=Math.max(.002,(maxLa-minLa)*.15),padLn=Math.max(.003,(maxLn-minLn)*.12);
   minLa-=padLa;maxLa+=padLa;minLn-=padLn;maxLn+=padLn;
-  const k=Math.cos(50.08*Math.PI/180);
+  const k=Math.cos((CITY()==="Viena"?48.2:50.08)*Math.PI/180);
   const W=600,wDeg=(maxLn-minLn)*k,hDeg=(maxLa-minLa);let H=Math.round(W*hDeg/wDeg);H=Math.max(300,Math.min(640,H));
   const sx=W/((maxLn-minLn)),sy=H/(maxLa-minLa);
   const P=(a,b)=>[((b-minLn)*sx).toFixed(1),((maxLa-a)*sy).toFixed(1)];
-  const river=RIVER.map(p=>P(p[0],p[1]).join(",")).join(" ");
+  const river=(CITY()==="Viena"?RIVER_V:RIVER).map(p=>P(p[0],p[1]).join(",")).join(" ");
   const route=pts.map(o=>P(o.s[3],o.s[4]).join(",")).join(" ");
   let g=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
   <defs><pattern id="pt" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e2d6bd"/></pattern></defs>
@@ -428,7 +531,7 @@ function mapSVG(st,nx){
     g+=`<g data-go="${o.i}" style="cursor:pointer">${isN?`<circle class="pulse" cx="${X}" cy="${Y}" r="11" fill="#e0b44e" opacity=".45"/>`:""}
     <circle cx="${X}" cy="${Y}" r="11" fill="${fill}" stroke="#fff" stroke-width="2.5"/>
     <text x="${X}" y="${Y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="${isN?"#3a2800":"#fff"}" font-family="Montserrat">${d?"✓":o.i+1}</text></g>`;});
-  g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" font-size="11" fill="#8a7b5c" font-family="Montserrat">N ↑ · Moldava en azul</text></svg>`;
+  g+=`<text x="${W-10}" y="${H-10}" text-anchor="end" font-size="11" fill="#8a7b5c" font-family="Montserrat">N ↑ · ${CITY()==="Viena"?"canal del Danubio":"Moldava"} en azul</text></svg>`;
   return g;
 }
 async function save(){
@@ -446,7 +549,8 @@ $("simon").onchange=render;$("simt").oninput=()=>{$("simv").textContent=fmt(+$("
 function clock(){const t=pragueNow();$("clk").textContent=fmt(t.min);}
 // initial day: today if trip day, else remembered, else d1
 (function(){const t=pragueNow();const d=DAYS.find(x=>x.date===t.date);let r=null;try{r=localStorage.getItem(LS+"-day")}catch(e){}
- cur=d?d.id:(r&&S[r]?r:"d1")})();
+ var ds=DAYS.filter(x=>x.date===t.date);var dd=ds.length>1?(t.min>=750?ds[1]:ds[0]):ds[0];
+ cur=dd?dd.id:(r&&S[r]?r:"d1")})();
 clock();render();setInterval(()=>{clock();render()},30000);
 // snow
 (function(){const s=$("snow");for(let i=0;i<26;i++){const e=document.createElement("span");e.textContent="❄";e.style.left=Math.random()*100+"%";e.style.fontSize=(8+Math.random()*12)+"px";e.style.animationDuration=(9+Math.random()*12)+"s";e.style.animationDelay=(-Math.random()*20)+"s";s.appendChild(e)}})();
